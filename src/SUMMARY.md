@@ -7,6 +7,7 @@
   - [Motivating Finality](./introduction/motivating-finality.md)
   - [Get Involved](./introduction/get-involved.md)
 - [Terminology](./terminology.md)
+  - [Mathematical Glossary](./terminology/mathematical-glossary.md)
 - [Design](./design.md)
   - [Design at a Glance](./design/design-at-a-glance.md)
   - [Design Goals](./design/goals.md)

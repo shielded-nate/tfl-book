@@ -2,7 +2,7 @@
 
 This book relies on the following terminology. We strive to keep these definitions as precise as possible and their definitions may deviate from uses elsewhere.
 
-Definitions are sorted alphabetically.
+Definitions are sorted alphabetically. For mathematical symbols, see the [Mathematical Glossary](./terminology/mathematical-glossary.md).
 
 ## Terms
 
