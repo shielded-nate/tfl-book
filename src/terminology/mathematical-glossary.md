@@ -13,10 +13,10 @@ Symbols used only for older designs, rejected ideas, or quotations from other pa
 | $\star$ | A placeholder for the name of a protocol. As a prefix, “$\star$‑” marks a concept as belonging to that protocol, as in “$\star$‑block”. It is also a wildcard: “$\star$bc” means either origbc or bc. |
 | $\Pi$, $\Pi_{\star}$ | A protocol; the protocol named $\star$. |
 | $\Pi_{\origbft}$ | The original BFT protocol, before Crosslink’s modifications. |
-| $\Pi_{\bft}$, $\Pi_{\mathsf{bft}}$ | The BFT protocol used in Crosslink, obtained by modifying $\Pi_{\origbft}$. In discussions of Snap‑and‑Chat, its BFT protocol. |
+| $\Pi_{\bft}$ | The BFT protocol used in Crosslink, obtained by modifying $\Pi_{\origbft}$. In discussions of Snap‑and‑Chat, its BFT protocol. |
 | $\Pi_{\starbft}$ | Either of $\Pi_{\origbft}$ or $\Pi_{\bft}$. The subscript is also written $\star\bft$. |
 | $\Pi_{\origbc}$ | The original best‑chain protocol (for example, Proof‑of‑Work), before Crosslink’s modifications. |
-| $\Pi_{\bc}$, $\Pi_{\mathsf{bc}}$ | The best‑chain protocol used in Crosslink, obtained by modifying $\Pi_{\origbc}$. |
+| $\Pi_{\bc}$ | The best‑chain protocol used in Crosslink, obtained by modifying $\Pi_{\origbc}$. |
 | $\Pi_{\starbc}$ | Either of $\Pi_{\origbc}$ or $\Pi_{\bc}$. |
 | $\Pi_{\lc}$ | The “longest chain” protocol of Snap‑and‑Chat, which corresponds roughly to $\Pi_{\bc}$. See [this terminology note](../design/crosslink/the-arguments-for-bounded-availability-and-finality-overrides.md#terminology-note). |
 
@@ -185,15 +185,15 @@ In Snap‑and‑Chat and Crosslink 1, ledgers are sequences of transactions, rat
 
 | Symbol | Definition |
 |---|---|
-| $\LOG_{\fin,i}^t$, $\mathsf{LOG_{fin}}$ | The finalized ledger. In Crosslink 2, $\localfin_i^t$ takes its place. Also written $\LOG_{\fin,\mu,i}^t$ where it depends on $\mu$. |
+| $\LOG_{\fin,i}^t$ | The finalized ledger. In Crosslink 2, $\localfin_i^t$ takes its place. Also written $\LOG_{\fin,\mu,i}^t$ where it depends on $\mu$. |
 | $\LOG_{\da,i}^t$ | The dynamically available ledger of Snap‑and‑Chat. |
 | $\LOG_{\{\fin,\da\}}$ | Both of $\LOG_{\fin}$ and $\LOG_{\da}$. |
 | $\LOG_{\ba,\mu,i}^t$ | The bounded‑available ledger. In Crosslink 2, $(\localba_\mu)_i^t$ takes its place. |
-| $\LOG_{\mathrm{bda},\mu,i}^t$, $\mathsf{LOG_{bda}}$ | An earlier name for $\LOG_{\ba,\mu,i}^t$ (“bounded dynamically available”). |
-| $\LOG_{\mathrm{opt}}$ | A proposed “optimistic” ledger to replace $\LOG_{\mathrm{bda}}$. |
+| $\LOG_{\bda,\mu,i}^t$ | An earlier name for $\LOG_{\ba,\mu,i}^t$ (“bounded dynamically available”). |
+| $\LOG_{\opt}$ | A proposed “optimistic” ledger to replace $\LOG_{\bda}$. |
 | $\Ch_i^t$ | In Snap‑and‑Chat, the output of the BFT protocol for node $i$ at time $t$: an ordering of snapshots, i.e. a chain of chains. |
 | $B\dot\ch$ | In Snap‑and‑Chat, the $\Pi_{\lc}$ snapshot referenced by the BFT block $B$. |
-| $\sigma_{\mathrm{sac}}$ | The confirmation depth used by Snap‑and‑Chat, when comparing its latency with Crosslink. |
+| $\sigma_{\sac}$ | The confirmation depth used by Snap‑and‑Chat, when comparing its latency with Crosslink. |
 | $\tailhead(H)$ | The last common ancestor of $\snapshotlf{H}$ and $H$. In Crosslink 1, used to define $\finalitydepth(H)$. |
 
 ### Ledger extraction
@@ -207,7 +207,7 @@ In Snap‑and‑Chat and Crosslink 1, ledgers are sequences of transactions, rat
 | $\textsf{bc-context}$ | The type of contexts that result from applying a sequence of transactions. |
 | $\textsf{context-txns}$ | The sequence of transactions that have been applied in a context. |
 | $\textsf{san-ctx}(S)$ | The context obtained by concatenating the transactions of each bc‑chain in the sequence $S$, and sanitizing the result. |
-| $\fin(H)$, $\textsf{fin}$ | As a function: the sequence of snapshots of all bft‑blocks up to and including $\LF(H \trunc_{\bc}^\sigma)$. Not to be confused with the Crosslink 2 chain $\localfin_i^t$. |
+| $\fin(H)$ | The sequence of snapshots of all bft‑blocks up to and including $\LF(H \trunc_{\bc}^\sigma)$. Not to be confused with the Crosslink 2 chain $\localfin_i^t$, which has a node as a subscript and a time as a superscript. |
 | $\textsf{fin-ctx}(H)$ | The finalized context, $\textsf{san-ctx}(\fin(H))$. |
 | $\textsf{ba-ctx}(H, \mu)$ | The bounded‑available context, $\textsf{san-ctx}(\fin(H) \,\vert\vert\, [H \trunc_{\bc}^\mu])$. |
 | $\textsf{bda-ctx}(H, \mu)$ | An earlier name for $\textsf{ba-ctx}(H, \mu)$. |

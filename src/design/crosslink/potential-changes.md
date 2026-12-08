@@ -329,9 +329,9 @@ Str4d’s suggestion can be written as:
 
 Notice that this implies the existing **Increasing Score rule** in Crosslink 1, because score necessarily increases within a bc‑valid‑chain. Therefore it would in practice be a replacement for the **Increasing Score rule**. It does not imply the **Increasing Tip Score rule** discussed [above](#changing-the-increasing-score-rule-to-require-the-score-of-the-tip-rather-than-the-score-of-the-snapshot-to-increase), and in fact it could make sense to enforce both the [**Linearity rule**](#linearity-rule) and the **Increasing Tip Score rule**.
 
-The [**Linearity rule**](#linearity-rule) implies that it is no longer possible for a bft‑valid‑chain to snapshot a bc‑chain that rolls back relative to the previous snapshot. This makes it unnecessary to sanitize $\mathsf{LOG_{fin}}$: the sequence of snapshots considered by $\textsf{san-ctx}$ is linear, and so the “sanitization” would just return the transactions in the last snapshot.
+The [**Linearity rule**](#linearity-rule) implies that it is no longer possible for a bft‑valid‑chain to snapshot a bc‑chain that rolls back relative to the previous snapshot. This makes it unnecessary to sanitize $\LOG_{\fin}$: the sequence of snapshots considered by $\textsf{san-ctx}$ is linear, and so the “sanitization” would just return the transactions in the last snapshot.
 
-To remove the need to sanitize $\mathsf{LOG_{bda}}$ as well, we need a further modification to $\Pi_{\bc}$. Recall that in Crosslink 1 we define: $$
+To remove the need to sanitize $\LOG_{\bda}$ as well, we need a further modification to $\Pi_{\bc}$. Recall that in Crosslink 1 we define: $$
 \begin{array}{rcl}
 \fin(H) &:=& [\snapshot(B) \text{ for } B \preceq_{\bft} \LF(H \trunc_{\bc}^\sigma)] \\
 \textsf{bda-ctx}(H, \mu) &:=& \textsf{san-ctx}(\fin(H) \,||\, [H \trunc_{\bc}^\mu]).

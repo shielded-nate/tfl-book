@@ -12,7 +12,7 @@ This is technically independent of the other changes; you can omit the [**Finali
 
 It would still be a bug if there were any situation in which $\Pi_{\bc}$ failed to be **live**, though, because that would allow [tail‑thrashing attacks](./the-arguments-for-bounded-availability-and-finality-overrides.md#tail-thrashing-attacks).
 
-Crosslink 2 involves a bidirectional dependence between $\Pi_{\mathsf{bft}}$ and $\Pi_{\mathsf{bc}}$. The Ebb‑and‑Flow paper [[NTT2020]](https://eprint.iacr.org/2020/1091.pdf) argues in Appendix E ("Bouncing Attack on Casper FFG") that it can be more difficult to reason about liveness given a bidirectional dependence between protocols:
+Crosslink 2 involves a bidirectional dependence between $\Pi_{\bft}$ and $\Pi_{\bc}$. The Ebb‑and‑Flow paper [[NTT2020]](https://eprint.iacr.org/2020/1091.pdf) argues in Appendix E ("Bouncing Attack on Casper FFG") that it can be more difficult to reason about liveness given a bidirectional dependence between protocols:
 
 > To ensure consistency among the two tiers [of Casper FFG], the fork choice rule of the blockchain is modified to always respect ‘the justified checkpoint of the greatest <span style="white-space: nowrap">height [*]’ [[22]](https://arxiv.org/abs/1710.09437).</span> There is thus a bidirectional interaction between the block proposal and the finalization layer: blocks proposed by the blockchain are input to finalization, while justified checkpoints constrain future block proposals. This bidirectional interaction is intricate to reason about and a gateway for liveness attacks.
 
@@ -34,7 +34,7 @@ The instructions to an honest bc‑block‑producer allow it to produce a block 
 
 The additional bft‑proposal‑validity, bft‑block‑validity, bft‑finality, and honest voting rules are also not an obstacle to making, voting for, or finalizing bft‑proposals:
 
-* Because $\Pi_{\bc}$ is live, there will always be some point in time at which a fresh valid bc‑header chain that satisfies both the [**Linearity rule**](./construction.md#linearity-rule) and the [**Tail confirmation rule**](./construction.md#tail-confirmation-rule) exists for use in the $P.\headersbc$ field.
+* Because $\Pi_{\bc}$ is live, there will always be some point in time at which a fresh valid bc‑header chain that satisfies both the [**Linearity rule**](./construction.md#linearity-rule) and the [**Tail confirmation rule**](./construction.md#tail-confirmation-rule) exists for use in the $P\dot\headersbc$ field.
 * If no fresh valid bc‑header chain is available, the [**Linearity rule**](./construction.md#linearity-rule) and [**Tail confirmation rule**](./construction.md#tail-confirmation-rule) allow an honest bft‑proposer to choose $\headersbc$ to be the same as in the previous bft‑block. So, if liveness of $\Pi_{\origbft}$ depends on an honest proposer always being able to make a proposal (as it does in adapted‑Streamlet for example), then this requirement will not be violated.
 * The changes to voting are only requiring a vote to be for a proposal that could have been honestly proposed.
 * The bft‑finality rules are unchanged from origbft‑finality.
@@ -140,7 +140,7 @@ Recall that $$
 \begin{array}{rcl}
 \textsf{san-ctx} &\typecolon& [\bcchain] \to \textsf{bc-context} \\
 \textsf{san-ctx}(S) &:=& \mathsf{sanitize}(\mathsf{concat}([\textsf{chain-txns}(C) \text{ for } C \text{ in } S])) \\
-\textsf{fin} &\typecolon& \bcblock \to [\bcchain] \\
+\fin &\typecolon& \bcblock \to [\bcchain] \\
 \fin(H) &:=& [\snapshot(B) \text{ for } B \preceq_{\bft} \LF(H \trunc_{\bc}^\sigma)] \\
 \textsf{fin-ctx}(H) &:=& \textsf{san-ctx}(\fin(H)) \\
 \textsf{ba-ctx}(H, \mu) &:=& \textsf{san-ctx}(\fin(H) \,||\, [H \trunc_{\bc}^\mu]) \\

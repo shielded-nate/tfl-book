@@ -47,7 +47,7 @@ Probably not. I don’t know how to repair the safety and liveness arguments.
 
 The change was that the bc‑best‑chain for a node $i$ would be required to extend $\snapshot(B)$ where $B$ is the last final bft‑block in node $i$’s view.
 
-From the point of view of any modular analysis that treats $\Pi_{\mathsf{bft}}$ as potentially subverted, we cannot say anything useful about $\snapshot(B)$. It seems as though any repair would have to assume much more about the BFT protocol than is desirable.
+From the point of view of any modular analysis that treats $\Pi_{\bft}$ as potentially subverted, we cannot say anything useful about $\snapshot(B)$. It seems as though any repair would have to assume much more about the BFT protocol than is desirable.
 
 In general, changes to fork‑choice rules are tricky; it was a fork-choice rule problem that allowed the liveness attack against Casper FFG described in [[NTT2020](https://eprint.iacr.org/2020/1091.pdf), Appendix E].
 

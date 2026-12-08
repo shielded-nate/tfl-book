@@ -67,19 +67,19 @@
 \GST:\mathsf{GST}
 \GAT:\mathsf{GAT}
 
-\star:\mathrm{*}
-\starbft:\mathrm{*bft}
-\starbc:\mathrm{*bc}
-\origbft:\mathrm{origbft}
-\origbc:\mathrm{origbc}
-\bft:\mathrm{bft}
-\bc:\mathrm{bc}
-\lc:\mathrm{lc}
+\star:\mathsf{*}
+\starbft:\mathsf{*bft}
+\starbc:\mathsf{*bc}
+\origbft:\mathsf{origbft}
+\origbc:\mathsf{origbc}
+\bft:\mathsf{bft}
+\bc:\mathsf{bc}
+\lc:\mathsf{lc}
 
-\confirm:\mathrm{lc}
-\fin:\mathrm{fin}
-\ba:\mathrm{ba}
-\da:\mathrm{da}
-\bda:\mathrm{bda}
-\opt:\mathrm{opt}
-\sac:\mathrm{sac}
+\confirm:\mathsf{lc}
+\fin:\mathsf{fin}
+\ba:\mathsf{ba}
+\da:\mathsf{da}
+\bda:\mathsf{bda}
+\opt:\mathsf{opt}
+\sac:\mathsf{sac}
