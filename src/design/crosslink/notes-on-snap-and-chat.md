@@ -213,7 +213,7 @@ The stated assumptions are:
 > * At all times, $\mathcal{A}_2$ is required to deliver all messages sent between honest nodes in at most $\Delta$ slots.
 > * At all times, $\mathcal{A}_2$ determines which honest nodes are awake/asleep and when, subject to the constraint that at all times at most fraction $\beta$ of awake nodes are adversarial and at least one honest node is awake.
 
-$(\mathcal{A}^∗_2, \mathcal{Z}_2)$ is defined as $(\mathcal{A}_2(\frac{1}{2}, \mathcal{Z}_2))$.
+$(\mathcal{A}^∗_2, \mathcal{Z}_2)$ is defined as $(\mathcal{A}_2(\frac{1}{2}), \mathcal{Z}_2)$.
 
 Now consider this statement and figure:
 
