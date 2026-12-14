@@ -1,5 +1,8 @@
 # Mathematical Glossary
 
+<!-- The `math-glossary` class is used by `js/glossary-tooltips.js` to find the glossary entries. -->
+<div class="math-glossary">
+
 This page defines the mathematical symbols used in the [Crosslink](../crosslink.md) section of this book, including all of its subsections. Symbols are grouped by topic. If a definition here differs from [The Crosslink 2 Construction](./construction.md), that page takes precedence.
 
 Some letters have more than one meaning: for example, $S$ can be a time series, a set of voting units, or a snapshot. [Variables](#variables) lists every meaning of each letter.
@@ -259,3 +262,5 @@ These symbols are used mainly in quotations, or in discussion of them. For the o
 | <font style="font-variant: small-caps;">view</font>$^{t,n}_{\Pi,\mathcal{A},\mathcal{Z}}$ | In [GKL2020], the view of an execution of $\Pi$ by $n$ players, of which up to $t$ are corrupted, with adversary $\mathcal{A}$ and environment $\mathcal{Z}$. |
 | $\mathsf{PoWAveragingWindow}$ | In the Zcash protocol specification, the number of blocks ($17$) over which difficulty is averaged. |
 | $\mathsf{PoWMedianBlockSpan}$ | In the Zcash protocol specification, the number of blocks ($11$) over which each median timestamp is taken. |
+
+</div>

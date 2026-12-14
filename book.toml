@@ -21,12 +21,15 @@ macros = "macros.txt"
 renderer = ["html"]
 # This is needed in order for \href and \url links to work.
 trust = true
+# Keep the TeX source of each expression (in a `data` element), for `js/glossary-tooltips.js`.
+include-src = true
 # Left-aligned displaymath
 fleqn = true
 
 [output.html]
 default-theme = "light"
-additional-css = ["./css/mdbook-admonish.css"]
+additional-css = ["./css/mdbook-admonish.css", "./css/glossary-tooltips.css"]
+additional-js = ["./js/glossary-tooltips.js"]
 
 [output.linkcheck]
 
