@@ -4,6 +4,7 @@ Crosslink is the proposed [hybrid construction](../terminology.md#definition-hyb
 
 ## Contents
 
+- [Mathematical Glossary](./crosslink/mathematical-glossary.md)
 - [The Arguments for Bounded Availability and Finality Overrides](./crosslink/the-arguments-for-bounded-availability-and-finality-overrides.md)
 - [Notes On Snap‑and‑Chat](./crosslink/notes-on-snap-and-chat.md)
 - [The Crosslink 2 Construction](./crosslink/construction.md)

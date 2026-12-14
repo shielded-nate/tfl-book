@@ -1,6 +1,6 @@
 # Mathematical Glossary
 
-This page defines the mathematical symbols used in the [Crosslink](../design/crosslink.md) section of this book, including all of its subsections. Symbols are grouped by topic. If a definition here differs from [The Crosslink 2 Construction](../design/crosslink/construction.md), that page takes precedence.
+This page defines the mathematical symbols used in the [Crosslink](../crosslink.md) section of this book, including all of its subsections. Symbols are grouped by topic. If a definition here differs from [The Crosslink 2 Construction](./construction.md), that page takes precedence.
 
 Some letters have more than one meaning: for example, $S$ can be a time series, a set of voting units, or a snapshot. [Variables](#variables) lists every meaning of each letter.
 
@@ -18,13 +18,13 @@ Symbols used only for older designs, rejected ideas, or quotations from other pa
 | $\Pi_{\origbc}$ | The original best‑chain protocol (for example, Proof‑of‑Work), before Crosslink’s modifications. |
 | $\Pi_{\bc}$ | The best‑chain protocol used in Crosslink, obtained by modifying $\Pi_{\origbc}$. |
 | $\Pi_{\starbc}$ | Either of $\Pi_{\origbc}$ or $\Pi_{\bc}$. |
-| $\Pi_{\lc}$ | The “longest chain” protocol of Snap‑and‑Chat, which corresponds roughly to $\Pi_{\bc}$. See [this terminology note](../design/crosslink/the-arguments-for-bounded-availability-and-finality-overrides.md#terminology-note). |
+| $\Pi_{\lc}$ | The “longest chain” protocol of Snap‑and‑Chat, which corresponds roughly to $\Pi_{\bc}$. See [this terminology note](./the-arguments-for-bounded-availability-and-finality-overrides.md#terminology-note). |
 
 ## Parameters
 
 | Symbol | Definition |
 |---|---|
-| $\sigma$ | The bc‑confirmation‑depth: the number of blocks that must follow a bc‑block before it is treated as confirmed. It is a positive integer, the same for all nodes. See [Parameters](../design/crosslink/construction.md#parameters). |
+| $\sigma$ | The bc‑confirmation‑depth: the number of blocks that must follow a bc‑block before it is treated as confirmed. It is a positive integer, the same for all nodes. See [Parameters](./construction.md#parameters). |
 | $\mu$, $\mu_i$ | The bc‑confirmation‑depth that a node (specifically, node $i$) chooses for its bounded‑available chain, with $0 < \mu \leq \sigma$. A smaller $\mu$ gives lower latency but a greater risk of rollback. For another use, see $(\delta, \mu)$ under [Potential changes](#potential-changes). |
 | $L$ | The finalization gap bound: the greatest [finality depth](#finality) a bc‑block can have without being required to be a stalled block. It must be significantly greater than $\sigma$; in practice, at least $2\sigma$. For the use of $L$ as a time, see [Symbols from other papers](#symbols-from-other-papers). |
 
@@ -60,7 +60,7 @@ Symbols used only for older designs, rejected ideas, or quotations from other pa
 | $\score(H)$ | The score of the $\star$bc‑valid‑chain with tip $H$. An honest node follows a chain with the highest score. For Proof‑of‑Work, this is accumulated work. |
 | $\lastcommonancestor(A, B)$ | The last block that is an ancestor of, or equal to, each of $A$ and $B$. |
 | $\iscoinbaseonlyblock(B)$ | Whether the $\star$bc‑block $B$ has exactly one transaction, which is a coinbase transaction. |
-| $\mathcal{S}$ | The set of bc‑blocks that are both coinbase‑only blocks and stalled blocks. Used in the liveness argument of the [Security Analysis](../design/crosslink/security-analysis.md). |
+| $\mathcal{S}$ | The set of bc‑blocks that are both coinbase‑only blocks and stalled blocks. Used in the liveness argument of the [Security Analysis](./security-analysis.md). |
 
 ## Fields and BFT proofs
 
@@ -68,7 +68,7 @@ Symbols used only for older designs, rejected ideas, or quotations from other pa
 |---|---|
 | $x\dot\mathsf{field}$ | The value of the field named $\mathsf{field}$ in $x$. |
 | $H\dot\contextbft$ | The bft‑block that the header of bc‑block $H$ commits to. It is the context in which finality is judged. |
-| $B\dot\headersbc$ | The sequence of exactly $\sigma$ bc‑headers in a bft‑proposal or non‑genesis bft‑block $B$, deepest first. They demonstrate that the snapshot was confirmed. See [Structural additions](../design/crosslink/construction.md#structural-additions). Also abbreviated as $\mathsf{headers}$. |
+| $B\dot\headersbc$ | The sequence of exactly $\sigma$ bc‑headers in a bft‑proposal or non‑genesis bft‑block $B$, deepest first. They demonstrate that the snapshot was confirmed. See [Structural additions](./construction.md#structural-additions). Also abbreviated as $\mathsf{headers}$. |
 | $\mathsf{final\_bft}$ | A hypothetical field referring directly to a final bft‑block. Crosslink does not use it, because $\contextbft$ is sufficient. |
 | $\proof_P$ | A notarization proof for the bft‑proposal $P$: evidence that ballots cast for $P$ satisfy the notarization rule, which requires at least two thirds of the voting units. |
 | $(P, \proof_P)$ | The content of a $\star$bft‑block: a proposal and its notarization proof. The proposer signs this pair to make the block. |
@@ -83,8 +83,8 @@ Symbols used only for older designs, rejected ideas, or quotations from other pa
 | $\snapshotlf{H}$ | The snapshot of the last final bft‑block, in the context given by bc‑block $H$. |
 | $\candidate(H)$ | The candidate finalization point given by bc‑block $H$: the last common ancestor of $\snapshotlf{H}$ and $H \trunc_{\bc}^\sigma$. |
 | $\finalitydepth(H)$ | How far bc‑block $H$ is ahead of the last final snapshot: $\height(H) - \height(\snapshotlf{H})$. Crosslink 1 and potential changes use variant definitions. |
-| $\isstalledblock(H)$ | Whether bc‑block $H$ is a stalled block, i.e. one that is allowed in [Stalled Mode](../design/crosslink/construction.md#stalled-mode). |
-| $\updatefin$ | The [algorithm](../design/crosslink/construction.md#locally-finalized-chain) by which a node updates its locally finalized chain. |
+| $\isstalledblock(H)$ | Whether bc‑block $H$ is a stalled block, i.e. one that is allowed in [Stalled Mode](./construction.md#stalled-mode). |
+| $\updatefin$ | The [algorithm](./construction.md#locally-finalized-chain) by which a node updates its locally finalized chain. |
 | $B_{\checkpoint}$ | A checkpointed bft‑block built into a release of the node software. |
 
 ## Views and time series
@@ -101,7 +101,7 @@ Symbols used only for older designs, rejected ideas, or quotations from other pa
 
 ## Voting
 
-These symbols are used in the [Security Analysis](../design/crosslink/security-analysis.md), assuming the [one‑third bound on non‑honest voting](../design/crosslink/construction.md#one-third-bound).
+These symbols are used in the [Security Analysis](./security-analysis.md), assuming the [one‑third bound on non‑honest voting](./construction.md#one-third-bound).
 
 | Symbol | Definition |
 |---|---|
@@ -127,7 +127,7 @@ A prime or a numeric subscript denotes another variable of the same kind. For ex
 | $H$ | A bc‑block or header, or the bc‑chain with that block at its tip. |
 | $h$, $i$, $j$ | Nodes. ($h$ is used for a node that is poorly connected to the network.) In quotations, $i$ and $j$ are players. |
 | $I$ | The domain of a time series or sequence: either $\Time$ or a set of indices. |
-| $k$ | A number of blocks, such as a depth or rollback length. In the discussion of [tail‑thrashing attacks](../design/crosslink/the-arguments-for-bounded-availability-and-finality-overrides.md#tail-thrashing-attacks), a finality gap bound. |
+| $k$ | A number of blocks, such as a depth or rollback length. In the discussion of [tail‑thrashing attacks](./the-arguments-for-bounded-availability-and-finality-overrides.md#tail-thrashing-attacks), a finality gap bound. |
 | $N$ | In $\updatefin$, the new candidate finalization point. |
 | $n$ | The length of a block chain, in complexity bounds. Otherwise, the total number of nodes or players. |
 | $P$ | A bft‑proposal. (In the quotation from [GKL2020], $P_1$ and $P_2$ are players.) |
@@ -177,7 +177,7 @@ A prime or a numeric subscript denotes another variable of the same kind. For ex
 
 ## Crosslink 1 and potential changes
 
-These symbols are not part of the definition of Crosslink 2. They are used to describe Snap‑and‑Chat, Crosslink 1, the parts of the [Security Analysis](../design/crosslink/security-analysis.md) that have not been updated for Crosslink 2, and [Potential Changes to Crosslink](../design/crosslink/potential-changes.md).
+These symbols are not part of the definition of Crosslink 2. They are used to describe Snap‑and‑Chat, Crosslink 1, the parts of the [Security Analysis](./security-analysis.md) that have not been updated for Crosslink 2, and [Potential Changes to Crosslink](./potential-changes.md).
 
 ### Ledgers
 
